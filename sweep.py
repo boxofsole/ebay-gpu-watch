@@ -195,8 +195,6 @@ def process(items: list[dict[str, Any]], cfg: dict[str, Any], state: dict[str, A
         ok, risky, why = qualify(r, cfg, risky_set)
         counts[why] = counts.get(why, 0) + 1
         if not ok:
-            if why == "scam_floor":
-                w.log(f"scam-floor skip {r['model']} total=${r['total']:.2f} id={r['item_id']}")
             continue
         iid = r["item_id"]
         prev = prices.get(iid)
