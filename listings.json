@@ -1,6 +1,6 @@
 {
 "meta": {
-"generated_at": "2026-12-03T16:01:00.824784+00:00",
+"generated_at": "2026-12-03T16:04:01.469026+00:00",
 "count": 523,
 "by_model": {
 "4090": 160,
@@ -77,7 +77,7 @@
 "bids": null,
 "seller": "cwc-group",
 "feedback_pct": 99.9,
-"feedback_score": 27104,
+"feedback_score": 27111,
 "location": "US 917**",
 "end_time": null,
 "listed_at": "2025-05-07T00:04:56+00:00",
@@ -609,7 +609,7 @@
 "bids": null,
 "seller": "computer-parts-junkyard",
 "feedback_pct": 99.6,
-"feedback_score": 1733,
+"feedback_score": 1734,
 "location": "US 920**",
 "end_time": null,
 "listed_at": "2025-01-03T22:44:33+00:00",
@@ -628,7 +628,7 @@
 "bids": null,
 "seller": "computer-parts-junkyard",
 "feedback_pct": 99.6,
-"feedback_score": 1733,
+"feedback_score": 1734,
 "location": "US 920**",
 "end_time": null,
 "listed_at": "2025-01-03T01:37:00+00:00",
@@ -5587,7 +5587,7 @@
 "bids": null,
 "seller": "rhaprime",
 "feedback_pct": 100.0,
-"feedback_score": 4842,
+"feedback_score": 4837,
 "location": "US 347**",
 "end_time": null,
 "listed_at": "2026-11-15T05:40:37+00:00",
