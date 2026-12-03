@@ -18,7 +18,7 @@ QUERIES = {"4090": '"rtx 4090"', "5090": '"rtx 5090"'}
 PAGE = 200
 MAX_WINDOW = 10000
 AUCTION_WINDOW_S = 2 * 3600
-DAILY_BUDGET = 4200
+DAILY_BUDGET = 4100  # 4,200 hard budget minus ~100/day reserved for stock checks
 TOKEN_CALLS_PER_DAY = 12
 DIR = w.DIR
 CALLS = {"n": 0}
@@ -100,6 +100,8 @@ def qualify(rec: dict[str, Any], cfg: dict[str, Any], already_risky: set[str]) -
     """(ok, risky, reason)."""
     if rec["excluded"]:
         return False, False, "excluded"
+    if rec["item_id"].split("|")[1:2] and rec["item_id"].split("|")[1] in set(cfg.get("suppress_ids") or []):
+        return False, False, "suppressed"
     if rec["price"] <= 0 or rec["total"] > rec["threshold"]:
         return False, False, "over"
     floor = float(cfg["models"][rec["model"]].get("scam_floor") or 0)
@@ -127,6 +129,54 @@ def to_alert_dict(rec: dict[str, Any], risky: bool, prev: float | None) -> dict[
     return d
 
 
+def purchasable(iid: str, cfg: dict[str, Any], state: dict[str, Any]) -> bool:
+    """get_item check (cached). OUT_OF_STOCK / qty 0 / ended / 404 => False. Errors => False (retry later, not cached)."""
+    av = cfg.get("availability") or {}
+    ttl = int(av.get("cache_minutes", 30)) * 60
+    cache: dict[str, Any] = state.setdefault("avail_cache", {})
+    now = time.time()
+    for k in [k for k, v in cache.items() if now - v.get("ts", 0) > 4 * ttl]:
+        del cache[k]
+    hit = cache.get(iid)
+    if hit and now - hit["ts"] < ttl:
+        return bool(hit["ok"])
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    cnt = state.setdefault("avail_checks", {})
+    if cnt.get("day") != day:
+        cnt.clear(); cnt["day"] = day; cnt["n"] = 0
+    if cnt["n"] >= int(av.get("max_checks_per_day", 100)):
+        w.log(f"stock-check daily cap reached; not alerting {iid}")
+        return False
+    cnt["n"] += 1
+    url = "https://api.ebay.com/buy/browse/v1/item/" + urllib.parse.quote(iid, safe="")
+    headers = {"Authorization": f"Bearer {w.get_token()}", "X-EBAY-C-MARKETPLACE-ID": w.MARKETPLACE,
+               "Accept": "application/json"}
+    CALLS["n"] += 1
+    try:
+        d = w.http_get_json(url, headers)
+    except RuntimeError as e:
+        if "HTTP 404" in str(e):
+            cache[iid] = {"ts": now, "ok": False, "why": "404"}
+            w.log(f"stock-check {iid} not purchasable: 404")
+            return False
+        if "HTTP 429" in str(e) or "HTTP 5" in str(e):
+            raise RateLimited(str(e)) from None
+        w.log(f"stock-check {iid} error {e}; will retry")
+        return False
+    ok, why = True, "ok"
+    ea = d.get("estimatedAvailabilities") or []
+    if ea:
+        stat = [(x.get("estimatedAvailabilityStatus"), x.get("estimatedAvailableQuantity")) for x in ea]
+        if all(st == "OUT_OF_STOCK" or q == 0 for st, q in stat):
+            ok, why = False, f"out_of_stock {stat}"
+    end = parse_dt(d.get("itemEndDate"))
+    if ok and end and end <= datetime.now(timezone.utc):
+        ok, why = False, "ended"
+    cache[iid] = {"ts": now, "ok": ok, "why": why}
+    w.log(f"stock-check {iid} purchasable={ok} {why}")
+    return ok
+
+
 def process(items: list[dict[str, Any]], cfg: dict[str, Any], state: dict[str, Any],
             label: str) -> tuple[list[dict[str, Any]], dict[str, int], list[dict[str, Any]]]:
     """Evaluate all items. Returns (alert candidates, reason counts, all records)."""
@@ -151,6 +201,10 @@ def process(items: list[dict[str, Any]], cfg: dict[str, Any], state: dict[str, A
         iid = r["item_id"]
         prev = prices.get(iid)
         if prev is None or (prev > 0 and r["total"] < prev - 0.5):
+            if not purchasable(iid, cfg, state):
+                counts["not_purchasable"] = counts.get("not_purchasable", 0) + 1
+                counts["ok"] -= 1
+                continue
             cands.append({"rec": r, "risky": risky, "prev": prev})
     return cands, counts, recs
 
