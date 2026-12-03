@@ -1,7 +1,5 @@
 name: ebay-gpu-watch
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       loop_seconds:
@@ -35,12 +33,12 @@ jobs:
         if: steps.sec.outputs.ok == 'true'
         run: |
           git config user.name "watch-bot"; git config user.email "watch-bot@users.noreply.github.com"
-          nohup bash -c 'while true; do sleep 1800; git add state.json; git diff --cached --quiet || { git commit -qm "state [skip ci]" && git push -q; }; done' >/dev/null 2>&1 &
+          nohup bash -c 'while true; do sleep 1800; git add -A; git diff --cached --quiet || { git commit -qm "state [skip ci]" && git push -q; }; done' >/dev/null 2>&1 &
       - name: Watch loop
         if: steps.sec.outputs.ok == 'true'
         run: python3 -u ci_loop.py
       - name: Save state
         if: always() && steps.sec.outputs.ok == 'true'
         run: |
-          git add state.json
+          git add -A
           git diff --cached --quiet || { git commit -qm "state [skip ci]" && git push -q; }
