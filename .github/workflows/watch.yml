@@ -1,0 +1,46 @@
+name: ebay-gpu-watch
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      loop_seconds:
+        description: "How long to loop (seconds)"
+        default: "20700"
+concurrency:
+  group: ebay-gpu-watch
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
+      EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
+      ROUTINE_WEBHOOK_SECRET_45D1D8A1E26D: ${{ secrets.ROUTINE_WEBHOOK_SECRET_45D1D8A1E26D }}
+      LOOP_SECONDS: ${{ github.event.inputs.loop_seconds || '20700' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        id: sec
+        run: |
+          ok=true
+          for k in EBAY_APP_ID EBAY_CERT_ID ROUTINE_WEBHOOK_SECRET_45D1D8A1E26D; do
+            if [ -z "${!k}" ]; then echo "secret $k is not set; skipping"; ok=false; fi
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+      - name: Periodic state commit (background)
+        if: steps.sec.outputs.ok == 'true'
+        run: |
+          git config user.name "watch-bot"; git config user.email "watch-bot@users.noreply.github.com"
+          nohup bash -c 'while true; do sleep 1800; git add state.json; git diff --cached --quiet || { git commit -qm "state [skip ci]" && git push -q; }; done' >/dev/null 2>&1 &
+      - name: Watch loop
+        if: steps.sec.outputs.ok == 'true'
+        run: python3 -u ci_loop.py
+      - name: Save state
+        if: always() && steps.sec.outputs.ok == 'true'
+        run: |
+          git add state.json
+          git diff --cached --quiet || { git commit -qm "state [skip ci]" && git push -q; }

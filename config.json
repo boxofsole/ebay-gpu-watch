@@ -1,0 +1,28 @@
+{
+  "poll_seconds": 45,
+  "resale_4080_net": 975,
+  "baseline_alert_minutes": 30,
+  "models": {
+    "4090": {
+      "threshold": 2900,
+      "median": 3100,
+      "scam_floor": 1500
+    },
+    "5090": {
+      "threshold": 4000,
+      "median": null,
+      "scam_floor": 2000
+    }
+  },
+  "seller": {
+    "min_feedback_pct": 95,
+    "min_feedback_score": 10,
+    "zero_feedback_alert_ratio": 0.8
+  },
+  "alerts": {
+    "max_posts_per_hour": 6,
+    "max_posts_per_day": 30,
+    "error_streak": 10,
+    "error_silence_hours": 6
+  }
+}
