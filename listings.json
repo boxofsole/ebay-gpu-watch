@@ -1,10 +1,10 @@
 {
 "meta": {
-"generated_at": "2026-12-04T10:51:32.976058+00:00",
-"count": 511,
+"generated_at": "2026-12-04T11:21:45.798419+00:00",
+"count": 510,
 "by_model": {
 "4090": 161,
-"5090": 350
+"5090": 349
 }
 },
 "listings": [
@@ -1768,7 +1768,7 @@
 "bids": null,
 "seller": "serverpartdeals",
 "feedback_pct": 99.9,
-"feedback_score": 18084,
+"feedback_score": 18085,
 "location": "US 327**",
 "end_time": null,
 "listed_at": "2026-11-30T03:36:56+00:00",
@@ -1882,7 +1882,7 @@
 "bids": null,
 "seller": "serverpartdeals",
 "feedback_pct": 99.9,
-"feedback_score": 18084,
+"feedback_score": 18085,
 "location": "US 327**",
 "end_time": null,
 "listed_at": "2026-11-25T18:44:02+00:00",
@@ -2110,7 +2110,7 @@
 "bids": null,
 "seller": "serverpartdeals",
 "feedback_pct": 99.9,
-"feedback_score": 18084,
+"feedback_score": 18085,
 "location": "US 327**",
 "end_time": null,
 "listed_at": "2026-11-25T22:18:13+00:00",
@@ -3885,44 +3885,6 @@
 "url": "https://www.ebay.com/itm/147530331141?_skw=%22rtx+5090%22&hash=item22597e3405:g:ZgEAAeSwEjtqj9ce"
 },
 {
-"item_id": "v1|920215228021|0",
-"model": "5090",
-"title": "ZOTAC GeForce RTX 5090 SOLID OC White Edition 32GB GDDR7 Open Box Untested",
-"price": 1550.0,
-"shipping": 0.0,
-"total": 1550.0,
-"condition": "Used",
-"buying_option": "FIXED_PRICE",
-"bids": null,
-"seller": "ixa851",
-"feedback_pct": 100.0,
-"feedback_score": 2,
-"location": "US 068**",
-"end_time": null,
-"listed_at": "2026-12-04T03:26:11+00:00",
-"excluded": null,
-"url": "https://www.ebay.com/itm/920215228021?_skw=%22rtx+5090%22&hash=itemd6411a0e75:g:G0wAAeSw49lrD0FJ"
-},
-{
-"item_id": "v1|920213752427|0",
-"model": "5090",
-"title": "ZOTAC GeForce RTX 5090 SOLID OC White Edition 32GB GDDR7 Open Box Untested",
-"price": 1900.0,
-"shipping": 0.0,
-"total": 1900.0,
-"condition": "Used",
-"buying_option": "AUCTION",
-"bids": 1,
-"seller": "ixa851",
-"feedback_pct": 100.0,
-"feedback_score": 2,
-"location": "US 068**",
-"end_time": "2026-12-06T12:31:43+00:00",
-"listed_at": "2026-12-03T18:31:46+00:00",
-"excluded": null,
-"url": "https://www.ebay.com/itm/920213752427?_skw=%22rtx+5090%22&hash=itemd641038a6b:g:G0wAAeSw49lrD0FJ"
-},
-{
 "item_id": "v1|920212916208|0",
 "model": "5090",
 "title": "ZOTAC GeForce RTX 5090 SOLID OC White Edition 32GB GDDR7 Open Box Untested",
@@ -3940,6 +3902,25 @@
 "listed_at": "2026-12-03T13:40:36+00:00",
 "excluded": null,
 "url": "https://www.ebay.com/itm/920212916208?_skw=%22rtx+5090%22&hash=itemd640f6c7f0:g:G0wAAeSw49lrD0FJ"
+},
+{
+"item_id": "v1|920213752427|0",
+"model": "5090",
+"title": "ZOTAC GeForce RTX 5090 SOLID OC White Edition 32GB GDDR7 Open Box Untested",
+"price": 1925.0,
+"shipping": 0.0,
+"total": 1925.0,
+"condition": "Used",
+"buying_option": "AUCTION",
+"bids": 2,
+"seller": "ixa851",
+"feedback_pct": 100.0,
+"feedback_score": 2,
+"location": "US 068**",
+"end_time": "2026-12-06T12:31:43+00:00",
+"listed_at": "2026-12-03T18:31:46+00:00",
+"excluded": null,
+"url": "https://www.ebay.com/itm/920213752427?_skw=%22rtx+5090%22&hash=itemd641038a6b:g:G0wAAeSw49lrD0FJ"
 },
 {
 "item_id": "v1|287775393989|0",
@@ -4789,7 +4770,7 @@
 "bids": null,
 "seller": "paymore_malvern",
 "feedback_pct": 99.4,
-"feedback_score": 8050,
+"feedback_score": 8051,
 "location": "US 193**",
 "end_time": null,
 "listed_at": "2026-10-19T23:36:02+00:00",
