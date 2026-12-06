@@ -35,7 +35,7 @@ jobs:
         if: steps.sec.outputs.ok == 'true'
         run: |
           git config user.name "watch-bot"; git config user.email "watch-bot@users.noreply.github.com"
-          nohup bash -c 'while true; do sleep 1800; git add -A; git diff --cached --quiet || { git commit -qm "state [skip ci]" && git push -q; }; done' >/dev/null 2>&1 &
+          nohup bash -c 'while true; do sleep 1800; git add -A; git diff --cached --quiet || { git commit -qm "state [skip ci]" && for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done; }; done' >/dev/null 2>&1 &
       - name: Watch loop
         if: steps.sec.outputs.ok == 'true'
         run: python3 -u ci_loop.py
@@ -43,4 +43,4 @@ jobs:
         if: always() && steps.sec.outputs.ok == 'true'
         run: |
           git add -A
-          git diff --cached --quiet || { git commit -qm "state [skip ci]" && git push -q; }
+          git diff --cached --quiet || { git commit -qm "state [skip ci]" && for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done; }
