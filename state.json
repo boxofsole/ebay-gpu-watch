@@ -132,12 +132,7 @@
     "kpstar_74",
     "tkp-24"
   ],
-  "posts": [
-    {
-      "ts": "2026-12-06T23:33:10.662056+00:00",
-      "type": "deal"
-    }
-  ],
+  "posts": [],
   "consecutive_failures": 0,
   "last_error_post_ts": null,
   "baseline_done": true,
