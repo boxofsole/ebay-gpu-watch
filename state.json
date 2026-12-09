@@ -157,14 +157,19 @@
   },
   "sweep_baseline_done": true,
   "avail_cache": {
-    "v1|840205456257|0": {
-      "ts": 1796811343.5733125,
-      "ok": true,
-      "why": "ok"
+    "v1|920236772546|0": {
+      "ts": 1796837144.4328375,
+      "ok": false,
+      "why": "out_of_stock [('OUT_OF_STOCK', 0)]"
+    },
+    "v1|920236778101|0": {
+      "ts": 1796837204.491888,
+      "ok": false,
+      "why": "out_of_stock [('OUT_OF_STOCK', 0)]"
     }
   },
   "avail_checks": {
     "day": "2026-12-09",
-    "n": 1
+    "n": 3
   }
 }
